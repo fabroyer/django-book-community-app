@@ -1,0 +1,20 @@
+{% extends 'critical/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<h4 style="text-align:center">Créer une critique</h4>
+
+<form action="" method="post" enctype="multipart/form-data" style="margin-top:100px; text-align:center">
+<div class="row">
+  <div class="col-15">
+      <p>Ticket</p>
+      {% csrf_token %}
+      {{ ticket_form.as_p }}
+        <hr>{{ review_form.as_p }}
+      <input type="submit" value="Envoyer" aria-label="Créer un ticket et sa critique">
+  </div>
+</div>
+</form>
+
+{% endblock %}
