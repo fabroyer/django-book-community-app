@@ -93,7 +93,7 @@ def add_review(request, ticket_id):
     if request.method == 'POST':
         form = ReviewForm(request.POST)
         if form.is_valid():
-            # créer une nouvelle « Review » et la sauvegarder dans la db
+            # Create a new “Review” and save it to the database
             review = form.save(commit=False)
             review.user = request.user
             review.ticket = ticket
